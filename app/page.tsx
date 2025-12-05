@@ -303,7 +303,7 @@ export default function Home() {
 
             {/* RIGHT SIDE — IMAGE */}
             <div className="flex justify-center items-end">
-              <Image
+              <img
                 src="/contact.png"
                 alt="Contact illustration"
                 className="w-full max-w-sm md:max-w-md"
@@ -315,7 +315,7 @@ export default function Home() {
         <footer className="border-t border-[#d0d0d0] py-10 mt-18 sm:mt-24">
           <div className="mx-auto max-w-5xl px-6 flex flex-col items-center gap-6 text-center">
             {/* Logo */}
-            <Image
+            <img
               src="/logo.png"
               alt="stemTEQ logo"
               className="h-10 opacity-90"
