@@ -40,13 +40,13 @@ export default function Home() {
             </p>
 
             <h2 className="text-3xl font-medium leading-snug md:text-4xl">
-              Websites for shops, schools, and small businesses.
+              Elevate your business with refined digital design.
             </h2>
 
             <p className="text-sm text-gray-700 md:text-base">
               <span className="text-lg">stem</span>TEQ creates clean, modern
-              websites so you can focus on running your business—not on figuring
-              out the tech. Simple process, clear communication, and designs
+              websites allowing you can focus on running your business, not on figuring
+              out the tech. Simple process, clear communication and designs
               that feel professional.
             </p>
 
@@ -78,12 +78,12 @@ export default function Home() {
 
           {/* Right side: small highlight box */}
           <div className="rounded-xl border border-[#c5c5c5] bg-[#f3f3f3] p-6 text-sm text-gray-800">
-            <p className="font-medium mb-2">What we focus on</p>
+            <p className="font-medium mb-2 ">What we focus on</p>
             <ul className="space-y-1 text-xs md:text-sm">
-              <li>• Mobile-friendly layouts that look good on any device</li>
-              <li>• Clear structure so customers find info quickly</li>
-              <li>• Simple content updates and ongoing support</li>
-              <li>• Designs tailored to your brand, not generic templates</li>
+              <li>•  Mobile-friendly layouts where your site looks great on every &nbsp;&nbsp;&nbsp;device.</li>
+              <li>•  A Clear layout, helping visitors reach what they need fast. </li>
+              <li>•  Easy updates and long-term support, without the complexity.</li>
+              <li>• Custom design made for your business alone.</li>
             </ul>
           </div>
         </section>
@@ -97,7 +97,7 @@ export default function Home() {
 
           {/* Section heading */}
           <h2 className="text-2xl font-medium md:text-3xl">
-            Websites that feel simple for your visitors — and for you.
+            Websites that feel simple for your customers, and for you.
           </h2>
 
           {/* Short intro text */}
@@ -177,16 +177,16 @@ export default function Home() {
           </p>
 
           {/* Steps */}
-          <div className="space-y-6 border-l border-[#cfcfcf] pl-6">
+          <div className="space-y-9 border-l border-[#cfcfcf] pl-9 max-w-xl">
             {/* Step 1 */}
             <div id="step1" className="relative">
               <p className="text-xs uppercase tracking-[0.16em] text-gray-600">
                 Step 01
               </p>
-              <h3 className="text-sm font-semibold">Short call or chat</h3>
+              <h3 className="text-sm font-semibold">Send a message</h3>
               <p className="text-sm text-gray-700">
-                We talk about your business, what pages you need, and any
-                reference sites or styles you like.
+                Share a brief message through the contact form below with your business details and requirements. 
+                <span className="text-lg"> stem</span>TEQ will respond promptly with the next steps and a simple outline for your project.
               </p>
             </div>
 
@@ -197,8 +197,8 @@ export default function Home() {
               </p>
               <h3 className="text-sm font-semibold">Structure & content</h3>
               <p className="text-sm text-gray-700">
-                We decide the sections, menu items, and key messages for your
-                website, keeping everything clear and focused.
+               Together, we confirm the key pages, sections, and messages for your website, 
+               ensuring everything is clear, organized, and aligned with your goals.
               </p>
             </div>
 
@@ -223,7 +223,7 @@ export default function Home() {
               <h3 className="text-sm font-semibold">Launch & support</h3>
               <p className="text-sm text-gray-700">
                 The site goes live on your domain, and{" "}
-                <span className="text-lg">stem</span>TEQ helps with small
+                <span className="text-lg">stem</span>TEQ helps with
                 content updates as your business grows.
               </p>
             </div>
@@ -240,7 +240,7 @@ export default function Home() {
               </p>
 
               <h2 className="text-2xl md:text-3xl font-medium">
-                Let’s build your website together.
+               Ready to talk about your website? <span className="text-3xl md:text-4xl">stem</span>TEQ is ready to respond.
               </h2>
 
               <p className="max-w-xl text-sm text-gray-700">
@@ -263,10 +263,10 @@ export default function Home() {
 
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-gray-600">
-                    Email or WhatsApp
+                    Email 
                   </label>
                   <input
-                    type="text"
+                    type="email"
                     className="w-full rounded-md border border-[#cfcfcf] bg-white px-3 py-2 text-sm outline-none focus:border-black"
                   />
                 </div>

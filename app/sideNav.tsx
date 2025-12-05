@@ -33,7 +33,7 @@ export default function SideNav() {
           });
         },
         {
-          threshold: 0.7, // 50% of section visible
+          threshold: 0.8, // 50% of section visible
         }
       );
 
