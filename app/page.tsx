@@ -1,16 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
 import SideNav from "./sideNav";
 import { highlightStep1 } from "./hooks/useStep1Highlight.js";
 
 export default function Home() {
-  const [activeSection, setActiveSection] = useState("home");
-
-  useEffect(() => {
-    const sections = ["home", "services", "process", "contact"];
-  });
+  
   return (
     <main className="min-h-screen bg-[#e6e6e6] text-[#111111]">
       <SideNav />
@@ -308,7 +303,7 @@ export default function Home() {
 
             {/* RIGHT SIDE — IMAGE */}
             <div className="flex justify-center items-end">
-              <img
+              <Image
                 src="/contact.png"
                 alt="Contact illustration"
                 className="w-full max-w-sm md:max-w-md"
@@ -320,7 +315,7 @@ export default function Home() {
         <footer className="border-t border-[#d0d0d0] py-10 mt-18 sm:mt-24">
           <div className="mx-auto max-w-5xl px-6 flex flex-col items-center gap-6 text-center">
             {/* Logo */}
-            <img
+            <Image
               src="/logo.png"
               alt="stemTEQ logo"
               className="h-10 opacity-90"
