@@ -3,9 +3,54 @@
 import Image from "next/image";
 import SideNav from "./sideNav";
 import { highlightStep1 } from "./hooks/useStep1Highlight.js";
+import React, { useState, useEffect } from "react";
 
 export default function Home() {
-  
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    businessType: "",
+    message: "",
+  });
+  const [status, setStatus] = useState("idle");
+  const [showPopup, setShowPopup] = useState(false);
+
+  async function handleContactSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("sending");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setStatus("success");
+        setForm({ name: "", email: "", businessType: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+    }
+  }
+
+  useEffect(() => {
+    if (status === "success") {
+      setShowPopup(true);
+      const timer = setTimeout(() => {
+        setShowPopup(false);
+        setStatus("idle"); // Reset status after popup disappears
+      }, 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [status]);
+
   return (
     <main className="min-h-screen bg-[#e6e6e6] text-[#111111]">
       <SideNav />
@@ -45,9 +90,9 @@ export default function Home() {
 
             <p className="text-sm text-gray-700 md:text-base">
               <span className="text-lg">stem</span>TEQ creates clean, modern
-              websites allowing you can focus on running your business, not on figuring
-              out the tech. Simple process, clear communication and designs
-              that feel professional.
+              websites allowing you to focus on running your business, not on
+              figuring out the tech. Simple process, clear communication and
+              designs that feel professional.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -80,9 +125,16 @@ export default function Home() {
           <div className="rounded-xl border border-[#c5c5c5] bg-[#f3f3f3] p-6 text-sm text-gray-800">
             <p className="font-medium mb-2 ">What we focus on</p>
             <ul className="space-y-1 text-xs md:text-sm">
-              <li>•  Mobile-friendly layouts where your site looks great on every &nbsp;&nbsp;&nbsp;device.</li>
-              <li>•  A Clear layout, helping visitors reach what they need fast. </li>
-              <li>•  Easy updates and long-term support, without the complexity.</li>
+              <li>
+                • Mobile-friendly layouts where site looks great on every
+                device.
+              </li>
+              <li>
+                • A Clear layout, helping visitors reach what they need fast.{" "}
+              </li>
+              <li>
+                • Easy updates and long-term support, without the complexity.
+              </li>
               <li>• Custom design made for your business alone.</li>
             </ul>
           </div>
@@ -185,8 +237,10 @@ export default function Home() {
               </p>
               <h3 className="text-sm font-semibold">Send a message</h3>
               <p className="text-sm text-gray-700">
-                Share a brief message through the contact form below with your business details and requirements. 
-                <span className="text-lg"> stem</span>TEQ will respond promptly with the next steps and a simple outline for your project.
+                Share a brief message through the contact form below with your
+                business details and requirements.
+                <span className="text-lg"> stem</span>TEQ will respond promptly
+                with the next steps and a simple outline for your project.
               </p>
             </div>
 
@@ -197,8 +251,9 @@ export default function Home() {
               </p>
               <h3 className="text-sm font-semibold">Structure & content</h3>
               <p className="text-sm text-gray-700">
-               Together, we confirm the key pages, sections, and messages for your website, 
-               ensuring everything is clear, organized, and aligned with your goals.
+                Together, we confirm the key pages, sections, and messages for
+                your website, ensuring everything is clear, organized, and
+                aligned with your goals.
               </p>
             </div>
 
@@ -223,8 +278,8 @@ export default function Home() {
               <h3 className="text-sm font-semibold">Launch & support</h3>
               <p className="text-sm text-gray-700">
                 The site goes live on your domain, and{" "}
-                <span className="text-lg">stem</span>TEQ helps with
-                content updates as your business grows.
+                <span className="text-lg">stem</span>TEQ helps with content
+                updates as your business grows.
               </p>
             </div>
           </div>
@@ -240,7 +295,9 @@ export default function Home() {
               </p>
 
               <h2 className="text-2xl md:text-3xl font-medium">
-               Ready to talk about your website? <span className="text-3xl md:text-4xl">stem</span>TEQ is ready to respond.
+                Ready to talk about your website?{" "}
+                <span className="text-3xl md:text-4xl">stem</span>TEQ is ready
+                to respond.
               </h2>
 
               <p className="max-w-xl text-sm text-gray-700">
@@ -250,23 +307,32 @@ export default function Home() {
                 forms.
               </p>
 
-              <form className="mt-8 space-y-5 max-w-md text-sm">
+              <form
+                onSubmit={handleContactSubmit}
+                className="mt-8 space-y-5 max-w-md text-sm"
+              >
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-gray-600">
                     Your name
                   </label>
                   <input
                     type="text"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className="w-full rounded-md border border-[#cfcfcf] bg-white px-3 py-2 text-sm outline-none focus:border-black"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-gray-600">
-                    Email 
+                    Email
                   </label>
                   <input
                     type="email"
+                    value={form.email}
+                    onChange={(e) =>
+                      setForm({ ...form, email: e.target.value })
+                    }
                     className="w-full rounded-md border border-[#cfcfcf] bg-white px-3 py-2 text-sm outline-none focus:border-black"
                   />
                 </div>
@@ -277,6 +343,10 @@ export default function Home() {
                   </label>
                   <input
                     type="text"
+                    value={form.businessType}
+                    onChange={(e) =>
+                      setForm({ ...form, businessType: e.target.value })
+                    }
                     placeholder="Shop, school, clinic, café…"
                     className="w-full rounded-md border border-[#cfcfcf] bg-white px-3 py-2 text-sm outline-none focus:border-black"
                   />
@@ -287,6 +357,10 @@ export default function Home() {
                     Message
                   </label>
                   <textarea
+                    value={form.message}
+                    onChange={(e) =>
+                      setForm({ ...form, message: e.target.value })
+                    }
                     rows={4}
                     className="w-full rounded-md border border-[#cfcfcf] bg-white px-3 py-2 text-sm outline-none focus:border-black"
                   ></textarea>
@@ -294,10 +368,17 @@ export default function Home() {
 
                 <button
                   type="submit"
+                  disabled={status === "sending"}
                   className="rounded-full bg-black px-6 py-2 text-sm font-medium text-[#e6e6e6] hover:bg-gray-900"
                 >
-                  Send message
+                  {status === "sending" ? "Sending..." : "Send Message"}
                 </button>
+
+                {status === "error" && (
+                  <p className="text-xs text-red-700 pt-2">
+                    Something went wrong. Please try again.
+                  </p>
+                )}
               </form>
             </div>
 
@@ -310,6 +391,27 @@ export default function Home() {
               />
             </div>
           </div>
+
+          {showPopup && (
+            <div className="fixed top-6 right-6 bg-white border border-green-300 text-black px-5 py-3 rounded-xl shadow-md flex items-center gap-3 animate-fadeIn">
+              <svg
+                className="w-5 h-5 text-green-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span className="text-sm font-medium">
+                Your message has been sent!
+              </span>
+            </div>
+          )}
         </section>
 
         <footer className="border-t border-[#d0d0d0] py-10 mt-18 sm:mt-24">
