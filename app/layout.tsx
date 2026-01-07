@@ -12,11 +12,42 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://stemteq.net";
+
 export const metadata: Metadata = {
-  title: "stemTEQ",
-  description: "Website solutions for businesses",
+  metadataBase: new URL(siteUrl),
+
+  title: "STEMTEQ Web Design Sri Lanka | Websites for Schools & Businesses",
+  description:
+    "Modern, mobile-friendly websites for schools, institutes, shops & small businesses in Sri Lanka. Easy admin panel, fast delivery & support.",
+
   icons: {
-    icon: "/favicon.ico",  
+    icon: "/favicon.ico",
+  },
+
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "STEMTEQ",
+    title: "STEMTEQ Web Design Sri Lanka | Websites for Schools & Businesses",
+    description:
+      "Modern, mobile-friendly websites for schools, institutes, shops & small businesses in Sri Lanka. Easy admin panel, fast delivery & support.",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "STEMTEQ Web Design Sri Lanka",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "STEMTEQ Web Design Sri Lanka | Websites for Schools & Businesses",
+    description:
+      "Modern, mobile-friendly websites for schools, institutes, shops & small businesses in Sri Lanka. Easy admin panel, fast delivery & support.",
+    images: ["/og.jpg"],
   },
 };
 

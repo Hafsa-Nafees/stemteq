@@ -83,6 +83,9 @@ export default function Home() {
             <p className="text-xs uppercase tracking-[0.25em] text-gray-600">
               Web design studio
             </p>
+            <h1 className="absolute left-[-9999px]">
+              Web Design in Sri Lanka for Schools & Businesses
+            </h1>
 
             <h2 className="text-3xl font-medium leading-snug md:text-4xl">
               Elevate your business with refined digital design.
