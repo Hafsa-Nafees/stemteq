@@ -430,16 +430,16 @@ export default function Home() {
             <div className=" sm:flex items-center gap-8 text-sm text-gray-800">
               {/* Email */}
               <a
-                href="mailto:hello@stemteq.com"
+                href="mailto:stemteq@gmail.com"
                 className="pb-4 sm:pb-0 flex items-center gap-2 hover:text-black transition"
               >
                 <i className="bi bi-envelope-fill text-lg"></i>
-                hello@stemteq.com
+                stemteq@gmail.com
               </a>
 
               {/* Phone */}
               <a
-                href="tel:+94XXXXXXXXX"
+                href="tel:+94742220078"
                 className="flex items-center gap-2 hover:text-black transition"
               >
                 <i className="bi bi-telephone-fill text-lg"></i>
