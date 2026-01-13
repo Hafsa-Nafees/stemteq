@@ -83,14 +83,14 @@ export default function Home() {
             <p className="text-xs uppercase tracking-[0.25em] text-gray-600">
               Web design studio
             </p>
-            <h1 className="absolute left-[-9999px]">
-              Web Design & Development Services, Serving Sri Lanka &
-              International Clients
-            </h1>
 
-            <h2 className="text-3xl font-medium leading-snug md:text-4xl">
-              Elevate your business with refined digital design.
-            </h2>
+            <h1 className="text-3xl font-medium leading-snug md:text-4xl">
+              Web Design & Development Services{" "}
+              <span className="text-xl block">
+                {" "}
+                Serving Sri Lanka & International Businesses
+              </span>
+            </h1>
 
             <p className="text-sm text-gray-700 md:text-base">
               <span className="text-lg">stem</span>TEQ creates clean, modern
@@ -158,9 +158,9 @@ export default function Home() {
 
           {/* Short intro text */}
           <p className="max-w-2xl text-sm text-gray-700">
-            <span className="text-lg">stem</span>TEQ focuses on clear, minimal
-            websites for real businesses. No clutter, no overcomplication — just
-            the pages your customers actually need.
+            <span className="text-lg">stem</span>TEQ focuses on creating clear,
+            minimal websites for real businesses. No clutter, no
+            overcomplication — just the pages your customers actually need.
           </p>
 
           {/* Services grid */}
@@ -458,7 +458,7 @@ export default function Home() {
 
             {/* Copyright */}
             <p className="text-xs text-gray-500 pt-2">
-              © {new Date().getFullYear()} <span className="text-sm">stem</span>
+              © 2026 <span className="text-sm">stem</span>
               TEQ • Sri Lanka • Empowering your digital presence.
             </p>
           </div>
