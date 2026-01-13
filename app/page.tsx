@@ -59,7 +59,7 @@ export default function Home() {
         <header className="flex items-center justify-between">
           <Image
             src="/logo.png" // <-- change this if your file has a different name
-            alt="stemTEQ logo"
+            alt="stemTEQ logo, a web design business"
             width={160} // adjust size to match your taste
             height={60}
             priority // loads logo ASAP (important for headers)
@@ -84,7 +84,8 @@ export default function Home() {
               Web design studio
             </p>
             <h1 className="absolute left-[-9999px]">
-              Web Design in Sri Lanka for Schools & Businesses
+              Web Design & Development Services, Serving Sri Lanka &
+              International Clients
             </h1>
 
             <h2 className="text-3xl font-medium leading-snug md:text-4xl">
@@ -210,6 +211,10 @@ export default function Home() {
               </p>
             </div>
           </div>
+          <p className="text-s text-gray-700 text-center">
+            Serving clients in Sri Lanka and internationally through remote
+            delivery.
+          </p>
         </section>
 
         {/* Process */}
@@ -320,6 +325,7 @@ export default function Home() {
                   </label>
                   <input
                     type="text"
+                    required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className="w-full rounded-md border border-[#cfcfcf] bg-white px-3 py-2 text-sm outline-none focus:border-black"
@@ -332,6 +338,7 @@ export default function Home() {
                   </label>
                   <input
                     type="email"
+                    required
                     value={form.email}
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
@@ -346,6 +353,7 @@ export default function Home() {
                   </label>
                   <input
                     type="text"
+                    required
                     value={form.businessType}
                     onChange={(e) =>
                       setForm({ ...form, businessType: e.target.value })
@@ -361,6 +369,7 @@ export default function Home() {
                   </label>
                   <textarea
                     value={form.message}
+                    required
                     onChange={(e) =>
                       setForm({ ...form, message: e.target.value })
                     }
