@@ -503,7 +503,7 @@ export default function Home() {
               {/* Phone */}
               <a
                 href="tel:+94742220078"
-                className="flex items-center gap-2 hover:text-black transition"
+                className="pb-4 sm:pb-0 flex items-center gap-2 hover:text-black transition"
               >
                 <i className="bi bi-telephone-fill text-lg"></i>
                 +94 74 222 0078
