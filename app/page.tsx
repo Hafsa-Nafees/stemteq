@@ -4,6 +4,7 @@ import Image from "next/image";
 import SideNav from "./sideNav";
 import { highlightStep1 } from "./hooks/useStep1Highlight.js";
 import React, { useState, useEffect } from "react";
+import DemoPopup from "./components/DemoPopup";
 
 export default function Home() {
   const [form, setForm] = useState({
@@ -15,10 +16,20 @@ export default function Home() {
   const [status, setStatus] = useState("idle");
   const [showPopup, setShowPopup] = useState(false);
 
+  const [demoOpen, setDemoOpen] = useState(false);
+
+  const whatsappNumber = "94742220078"; // no +, no spaces
+  const whatsappText = encodeURIComponent(
+    "Hi stemTEQ, I’m looking to grow my business with a well-designed website and would appreciate more information about your services"
+  );
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
+
+  {
+    /* message sending and receiving success message */
+  }
   async function handleContactSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("sending");
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -39,15 +50,13 @@ export default function Home() {
       setStatus("error");
     }
   }
-
+  function closePopup() {
+    setShowPopup(false);
+    setStatus("idle");
+  }
   useEffect(() => {
     if (status === "success") {
       setShowPopup(true);
-      const timer = setTimeout(() => {
-        setShowPopup(false);
-        setStatus("idle"); // Reset status after popup disappears
-      }, 4000);
-      return () => clearTimeout(timer);
     }
   }, [status]);
 
@@ -55,14 +64,14 @@ export default function Home() {
     <main className="min-h-screen bg-[#e6e6e6] text-[#111111]">
       <SideNav />
       <div className="mx-auto max-w-5xl px-6 py-8">
-        {/* Header/Navbar */}
+        {/* Header */}
         <header className="flex items-center justify-between">
           <Image
-            src="/logo.png" // <-- change this if your file has a different name
+            src="/logo.png"
             alt="stemTEQ logo, a web design business"
-            width={160} // adjust size to match your taste
+            width={160}
             height={60}
-            priority // loads logo ASAP (important for headers)
+            priority
           />
 
           <a
@@ -79,7 +88,7 @@ export default function Home() {
           className="mt-20 grid gap-10 md:grid-cols-2 md:items-center "
         >
           {/* Left side: main text */}
-          <div className="space-y-4 mb-28">
+          <div className="space-y-4 mb-16 md:mb-20">
             <p className="text-xs uppercase tracking-[0.25em] text-gray-600">
               Web design studio
             </p>
@@ -93,10 +102,12 @@ export default function Home() {
             </h1>
 
             <p className="text-sm text-gray-700 md:text-base">
-              <span className="text-lg">stem</span>TEQ creates clean, modern
-              websites allowing you to focus on running your business, not on
-              figuring out the tech. Simple process, clear communication and
-              designs that feel professional.
+              <span className="text-lg">stem</span>TEQ builds professional
+              websites that help businesses grow and look reliable online. We
+              take care of the website process in a simple, stress-free way, so
+              you can focus on running your business, with clear communication
+              and an easy approach. We deliver professional results you can feel
+              confident about.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -110,11 +121,11 @@ export default function Home() {
                   // Trigger highlight after scroll finishes
                   setTimeout(() => {
                     highlightStep1();
-                  }, 700); // adjust if needed
+                  }, 700);
                 }}
                 className="rounded-full bg-black px-5 py-2 text-sm font-medium text-[#e6e6e6] hover:bg-gray-900"
               >
-                Start a project
+                Get My Website
               </button>
               <a
                 href="#services"
@@ -160,7 +171,7 @@ export default function Home() {
           <p className="max-w-2xl text-sm text-gray-700">
             <span className="text-lg">stem</span>TEQ focuses on creating clear,
             minimal websites for real businesses. No clutter, no
-            overcomplication — just the pages your customers actually need.
+            overcomplication, just the pages your customers actually need.
           </p>
 
           {/* Services grid */}
@@ -169,7 +180,7 @@ export default function Home() {
             <div className="flex flex-col justify-between rounded-xl border border-[#d0d0d0] bg-[#f7f7f7] p-4">
               <div>
                 <h3 className="mb-2 text-base font-semibold">
-                  Shops & services
+                  Shops & Services
                 </h3>
                 <p className="text-xs text-gray-700">
                   Clean sites for salons, clinics, studios, and local businesses
@@ -185,10 +196,10 @@ export default function Home() {
             <div className="flex flex-col justify-between rounded-xl border border-[#d0d0d0] bg-[#f7f7f7] p-4">
               <div>
                 <h3 className="mb-2 text-base font-semibold">
-                  Schools & institutes
+                  Schools & Institutes
                 </h3>
                 <p className="text-xs text-gray-700">
-                  Pages for programs, admissions, events, and updates — easy for
+                  Pages for programs, admissions, events, and updates. Easy for
                   parents and students to navigate.
                 </p>
               </div>
@@ -203,7 +214,7 @@ export default function Home() {
                 <h3 className="mb-2 text-base font-semibold">Ongoing care</h3>
                 <p className="text-xs text-gray-700">
                   Small content updates, image changes, and adjustments as your
-                  business grows — without tech stress.
+                  business grows without tech stress.
                 </p>
               </div>
               <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-gray-500">
@@ -211,10 +222,45 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <p className="text-s text-gray-700 text-center">
+
+          {/* Location line */}
+          <p className="text-s text-center text-gray-700">
             Serving clients in Sri Lanka and internationally through remote
             delivery.
           </p>
+
+          {/* Demo websites CTA */}
+          <div className="mt-12 flex justify-center">
+            <button
+              onClick={() => setDemoOpen(true)}
+              className=" group relative w-full max-w-xl rounded-xl border-8 border-[#cfcfcf]
+               bg-[repeating-linear-gradient(110deg,#d0cfcf_0%,#c5c4c4_5%,#ffffff_10%,#d0cfcf_20%)]
+                px-6 py-5 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(0,0,0,0.12)] focus:outline-none"
+            >
+              <span
+                className=" pointer-events-none absolute -inset-1 rounded-xl opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-100"
+                style={{ boxShadow: "0 0 0 2px rgba(0,0,0,0.18)" }}
+              />
+              <div className="relative flex items-center justify-between gap-4">
+                <div className="text-left">
+                  <p className="text-base font-semibold text-gray-900">
+                    See How Your Website Could Look
+                  </p>
+                  <p className="mt-1 text-xs text-gray-600">
+                    Each website is customised to the business — no templates
+                  </p>
+                </div>
+
+                {/* Direction arrow (improved) */}
+                <span
+                  className=" text-2xl font-medium text-gray-800 transition-transform duration-300 group-hover:translate-x-2"
+                  aria-hidden
+                >
+                  →
+                </span>
+              </div>
+            </button>
+          </div>
         </section>
 
         {/* Process */}
@@ -232,7 +278,7 @@ export default function Home() {
           {/* Short intro text */}
           <p className="max-w-2xl text-sm text-gray-700">
             <span className="text-lg">stem</span>TEQ keeps things structured but
-            lightweight — you always know what’s happening next, without long
+            lightweight. You always know what’s happening next, without long
             technical meetings or confusing tools.
           </p>
 
@@ -245,10 +291,10 @@ export default function Home() {
               </p>
               <h3 className="text-sm font-semibold">Send a message</h3>
               <p className="text-sm text-gray-700">
-                Share a brief message through the contact form below with your
-                business details and requirements.
-                <span className="text-lg"> stem</span>TEQ will respond promptly
-                with the next steps and a simple outline for your project.
+                Send us a short message using the contact form or the quick
+                WhatsApp chat on the right. Once we hear from you,{" "}
+                <span className="text-lg"> stem</span>TEQ will respond with
+                suitable plans and packages for your business.
               </p>
             </div>
 
@@ -259,9 +305,10 @@ export default function Home() {
               </p>
               <h3 className="text-sm font-semibold">Structure & content</h3>
               <p className="text-sm text-gray-700">
-                Together, we confirm the key pages, sections, and messages for
-                your website, ensuring everything is clear, organized, and
-                aligned with your goals.
+                Once you select the right package, we’ll arrange a short and
+                easy discussion to understand your business goals and plan a
+                website designed to support your growth and reach more
+                customers.
               </p>
             </div>
 
@@ -272,9 +319,10 @@ export default function Home() {
               </p>
               <h3 className="text-sm font-semibold">Design & build</h3>
               <p className="text-sm text-gray-700">
-                <span className="text-lg">stem</span>TEQ designs and develops
-                your site, then shares a live preview link so you can review and
-                request changes.
+                <span className="text-lg"> stem</span>TEQ designs and develops
+                your website within the agreed timeline. You’ll receive regular
+                updates during the process and can share feedback, ensuring the
+                final result aligns with your business goals.
               </p>
             </div>
 
@@ -285,9 +333,9 @@ export default function Home() {
               </p>
               <h3 className="text-sm font-semibold">Launch & support</h3>
               <p className="text-sm text-gray-700">
-                The site goes live on your domain, and{" "}
-                <span className="text-lg">stem</span>TEQ helps with content
-                updates as your business grows.
+                Once you approve the final version, your website is launched and
+                becomes accessible to customers. This strengthens your online
+                presence and supports steady business growth.
               </p>
             </div>
           </div>
@@ -311,8 +359,7 @@ export default function Home() {
               <p className="max-w-xl text-sm text-gray-700">
                 Share a few details about your business.{" "}
                 <span className="text-lg">stem</span>TEQ will reply with ideas,
-                timelines, and a simple plan — no pressure, no complicated
-                forms.
+                timelines, and a simple plan. No pressure, no complicated forms.
               </p>
 
               <form
@@ -420,8 +467,15 @@ export default function Home() {
                 />
               </svg>
               <span className="text-sm font-medium">
-                Your message has been sent!
+                Your message has been sent!{" "}
+                <div> We’ll get back to you via email soon.</div>
               </span>
+              <button
+                onClick={closePopup}
+                className="ml-3 rounded-full border border-[#cfcfcf] bg-black px-4 py-1 text-xs font-medium text-white hover:bg-gray-900"
+              >
+                OK
+              </button>
             </div>
           )}
         </section>
@@ -454,6 +508,17 @@ export default function Home() {
                 <i className="bi bi-telephone-fill text-lg"></i>
                 +94 74 222 0078
               </a>
+
+              {/* Whatsapp */}
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-black transition"
+              >
+                <i className="bi bi-whatsapp text-lg"></i>
+                WhatsApp · Quick chat
+              </a>
             </div>
 
             {/* Copyright */}
@@ -464,6 +529,7 @@ export default function Home() {
           </div>
         </footer>
       </div>
+      <DemoPopup open={demoOpen} onClose={() => setDemoOpen(false)} />
     </main>
   );
 }

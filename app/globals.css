@@ -82,5 +82,35 @@ body {
   animation: fadeIn 0.3s ease-out;
 }
 
+@keyframes whatsapp-bump {
+  0% {
+    transform: translateY(0);
+  }
+  5% {
+    transform: translateY(-12px);
+  }
+  10% {
+    transform: translateY(0);
+  }
+  15% {
+    transform: translateY(-10px);
+  }
+  20% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-6px);
+  }
+  30% {
+    transform: translateY(0);
+  }
 
+  /* stay still for the rest */
+  100% {
+    transform: translateY(0);
+  }
+}
 
+.whatsapp-bump {
+  animation: whatsapp-bump 5s ease-in-out infinite;
+}

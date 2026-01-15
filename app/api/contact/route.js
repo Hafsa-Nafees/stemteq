@@ -23,14 +23,6 @@ export async function POST(req) {
       },
     });
 
-    // if (!toEmail) {
-    //   return NextResponse.json(
-    //     { success: false, error: "Receiver email not configured." },
-    //     { status: 500 }
-    //   );
-    // }
-
-    // Build email content
     const mailOptions = {
       from: `"stemTEQ Contact" <${process.env.EMAIL_USER}>`,
       to: process.env.EMAIL_USER,
