@@ -27,19 +27,19 @@ export default function DemoPopup({ open, onClose }: DemoPopupProps) {
 
   const demos = [
     {
-      title: "MoveSure Transport",
+      title: "stemteq website - MoveSure Transport",
       desc: "A professional transport service website designed to build trust, show services clearly, and make it easy for customers to request quotes.",
       url: "https://movesure-transport.web.app/",
       image: "/demos/movesure.png",
     },
     {
-      title: "Yoga Studio Website",
+      title: "stemteq website - Yoga Studio Website",
       desc: "A calm, modern yoga website where customers can view classes and book sessions, while the admin can easily manage packages and content.",
       url: "https://yoga-class-beta.vercel.app/",
       image: "/demos/yoga.png",
     },
     {
-      title: "WonderTots Preschool",
+      title: "stemteq website - WonderTots Preschool",
       desc: "A friendly, responsive preschool website designed for parents to know about the school, programs and values of it.",
       url: "https://wondertots-website.web.app/",
       image: "/demos/wondertots.png",

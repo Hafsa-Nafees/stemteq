@@ -3,7 +3,7 @@
 export default function WhatsAppFloat() {
   const whatsappNumber = "94742220078"; // no +, no spaces
   const whatsappText = encodeURIComponent(
-    "Hi stemTEQ, I’m looking to grow my business with a well-designed website and would appreciate more information about your services"
+    "Hi stemTEQ, I’m looking to grow my business with a well-designed website and would appreciate more information about your services",
   );
 
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
