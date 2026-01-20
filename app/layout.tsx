@@ -18,7 +18,8 @@ const siteUrl = "https://stemteq.net";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
-  title: "STEMTEQ Web Design Sri Lanka | Websites for Schools & Businesses",
+  title:
+    "STEMTEQ | Professional & Affordable Web Design & Development Services for Businesses",
   description:
     "Modern, mobile-friendly websites for schools, institutes, shops & small businesses in Sri Lanka. Easy admin panel, fast delivery & support.",
 
@@ -30,7 +31,8 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "STEMTEQ",
-    title: "STEMTEQ Web Design Sri Lanka | Websites for Schools & Businesses",
+    title:
+      "STEMTEQ | Professional & Affordable Web Design & Development Services for Businesses",
     description:
       "Modern, mobile-friendly websites for schools, institutes, shops & small businesses in Sri Lanka. Easy admin panel, fast delivery & support.",
     images: [
@@ -38,14 +40,15 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "STEMTEQ Web Design Sri Lanka",
+        alt: "STEMTEQ Web Design and development",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "STEMTEQ Web Design Sri Lanka | Websites for Schools & Businesses",
+    title:
+      "STEMTEQ | Professional & Affordable Web Design & Development Services for Businesses",
     description:
       "Modern, mobile-friendly websites for schools, institutes, shops & small businesses in Sri Lanka. Easy admin panel, fast delivery & support.",
     images: ["/og.jpg"],

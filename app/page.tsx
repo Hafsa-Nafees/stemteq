@@ -20,7 +20,7 @@ export default function Home() {
 
   const whatsappNumber = "94742220078"; // no +, no spaces
   const whatsappText = encodeURIComponent(
-    "Hi stemTEQ, I’m looking to grow my business with a well-designed website and would appreciate more information about your services"
+    "Hi stemTEQ, I’m looking to grow my business with a well-designed website and would appreciate more information about your services",
   );
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
 
@@ -68,7 +68,7 @@ export default function Home() {
         <header className="flex items-center justify-between">
           <Image
             src="/logo.png"
-            alt="stemTEQ logo, a web design business"
+            alt="stemTEQ logo,Professional web design and development"
             width={160}
             height={60}
             priority
@@ -145,7 +145,8 @@ export default function Home() {
                 device.
               </li>
               <li>
-                • A Clear layout, helping visitors reach what they need fast.{" "}
+                • A Clear layout, helping visitors reach what they need
+                fast.{" "}
               </li>
               <li>
                 • Easy updates and long-term support, without the complexity.
