@@ -66,7 +66,7 @@ export default function DemoPopup({ open, onClose }: DemoPopupProps) {
       {/* Modal */}
       <div
         className={`
-          relative w-full max-w-3xl
+          relative w-full max-w-3xl mb-4
           rounded-2xl border border-[#d0d0d0]
           bg-white shadow-xl
           max-h-[90vh] overflow-y-auto
@@ -79,7 +79,7 @@ export default function DemoPopup({ open, onClose }: DemoPopupProps) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <h3 className="text-base sm:text-lg font-semibold text-gray-900">
-                Website Examples
+                Websites
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-gray-600">
                 Explore sample websites to see how your business could look
@@ -131,20 +131,20 @@ export default function DemoPopup({ open, onClose }: DemoPopupProps) {
             ))}
           </div>
 
-          <div className="mt-6 rounded-xl border border-[#e6e6e6] bg-[#fafafa] px-4 py-3 text-center">
+          <div className="mt-6 mb-2 rounded-xl border border-[#e6e6e6] bg-[#fafafa] px-4 py-3 text-center">
             <p className="text-xs sm:text-sm text-gray-700">
               More websites are on the way as exciting new projects go live.
             </p>
           </div>
 
-          <div className="mt-6 flex justify-end">
+          {/* <div className="mt-6 flex justify-end">
             <button
               onClick={onClose}
               className="text-xs text-gray-600 hover:text-gray-900"
             >
               Close preview
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
